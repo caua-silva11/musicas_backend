@@ -1,10 +1,6 @@
-
 import express from "express"
-
 import cors from "cors"
-
 import mysql2 from "mysql2"
-
 import "dotenv/config"
 
 const app = express()
@@ -23,14 +19,12 @@ app.get("/", (request, response) => {
     const comandoSelect = "SELECT * FROM musicas_cauagermano"
 
     sql.query(comandoSelect, (error, data) => { 
-
         if(error){
             console.log(error)
             return
         }
 
-       response.json(data)
-
+        response.json(data)
     })
 })
 
@@ -49,7 +43,22 @@ app.post("/cadastrar", (request, response) => {
     });
 });
 
-app.listen (3000, () => {
+app.delete("/apagar/:id", (request, response) => {
+    const { id } = request.params
+
+    const comandoDelete = "DELETE FROM musicas_cauagermano WHERE id = ?"
+
+    sql.query(comandoDelete, [id], (error) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.json({ mensagem: "Música apagada com sucesso!" })
+    })
+})
+
+app.listen(3000, () => {
     console.log("Servidor Online")
 })
 
